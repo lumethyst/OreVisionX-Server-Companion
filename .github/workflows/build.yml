@@ -1,0 +1,44 @@
+name: OreVisionX SVC Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source archive
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle 9.6.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.1'
+
+      - name: Extract SVC source
+        run: |
+          mkdir -p extracted/OreVisionX-SVC
+          unzip -o OreVisionX-SVC-source.zip -d extracted/OreVisionX-SVC
+
+      - name: Build Server Companion
+        run: gradle -p extracted/OreVisionX-SVC clean build --no-daemon
+
+      - name: Upload SVC JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: OreVisionX-SVC-26.2
+          path: extracted/OreVisionX-SVC/build/libs/*.jar
+          if-no-files-found: error
