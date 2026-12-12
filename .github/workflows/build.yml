@@ -1,3 +1,4 @@
+
 name: OreVisionX SVC Build
 
 on:
@@ -13,6 +14,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source archive
         uses: actions/checkout@v4
@@ -34,11 +36,11 @@ jobs:
           unzip -o OreVisionX-SVC-26.2-source.zip -d extracted/OreVisionX-SVC
 
       - name: Build Server Companion
-        run: gradle -p extracted/OreVisionX-SVC clean build --no-daemon
+        run: gradle -p extracted/OreVisionX-SVC/OreVisionX-SVC clean build --no-daemon
 
       - name: Upload SVC JAR
         uses: actions/upload-artifact@v4
         with:
           name: OreVisionX-SVC-26.2
-          path: extracted/OreVisionX-SVC/build/libs/*.jar
+          path: extracted/OreVisionX-SVC/OreVisionX-SVC/build/libs/*.jar
           if-no-files-found: error
