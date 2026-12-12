@@ -31,7 +31,7 @@ jobs:
       - name: Extract SVC source
         run: |
           mkdir -p extracted/OreVisionX-SVC
-          unzip -o OreVisionX-SVC-source.zip -d extracted/OreVisionX-SVC
+          unzip -o OreVisionX-SVC-26.2-source.zip -d extracted/OreVisionX-SVC
 
       - name: Build Server Companion
         run: gradle -p extracted/OreVisionX-SVC clean build --no-daemon
